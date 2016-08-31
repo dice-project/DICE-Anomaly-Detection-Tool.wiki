@@ -24,3 +24,11 @@ The resulting model can be fed into DMon. In fact the core services from DMon (s
 Furthermore, the training and validation scenarios  are in fact the batch layer while unsupervised methods and/or loaded predictive models are the speed layer. Both these scenarios can be accomplished by ADT. 
 
 The last component is **the anomaly detection engine**. It is responsible for detecting anomalies. It is important to note the it is able to detect anomalies however it is unable to communicate them to the serving layer (i.e. DMon). It uses the **dmon-connector component** to accomplish this. The anomaly detection engine is also able to handle unsupervised learning methods. 
+
+## Acknowledgement
+
+This project has received funding from the European Union’s
+[Horizon 2020] research and
+innovation programme under grant agreement No. 644869.
+
+![European Union](https://github.com/dice-project/DICE-Deployment-Service/raw/master/doc/images/EUFlag.png)
