@@ -30,14 +30,14 @@ $ pip install virtualenv
 Next we have to setup the virtualenv:
 
 ```bash
-$ cd /opt/_<ADT_DIR>_
-$ virtualenv _<ENV_NAME>_
+$ cd /opt/<ADT_DIR>
+$ virtualenv <ENV_NAME>
 ```
 
 In order to enter the newly created virualenv:
 
 ```bash
-$ source _<ENV_NAME>_/bin/activate
+$ source <ENV_NAME>/bin/activate
 ```
 
 Then install the python modules as before:
