@@ -12,7 +12,7 @@ After the monitoring platform is queried the resulting dataset can be in JSON, C
 
 The **feature selection component** is used to reduce the dimensionality of the dataset. Not all features of a dataset may be needed to train a predictive model for anomaly detection. So in some situations it is important to have a mechanism that allows the selection of only the features that have a significant impact on the performance of the anomaly detection methods. Currently only two types of feature selection is supported. The first is Principal Component Analysis (from Weka) and Wrapper Methods.
 
-![ADT Architecture](https://drive.google.com/file/d/0B5xg7vkGTDqmaHBzSmFhVDY5Vkk/view?usp=sharing)
+![ADT Architecture](https://github.com/dice-project/DICE-Anomaly-Detection-Tool/blob/master/doc/ADT_ARCH_v2.png)
 
 The next two components  are used for training and then validating predictive models for anomaly detection. For training a user must first select the type of method desired. The dataset is then split up into training and validation subsets and later used for cross validation. The ratio of validation to training size can be set during this phase. Parameters related to each method can also be set in this component.
 Validation is handled by a specialized component which minimizes the risk of overfiting the model as well as ensuring that out of sample performance is adequate. It does this by using cross validation and comparing the performance of the current model with past ones.
