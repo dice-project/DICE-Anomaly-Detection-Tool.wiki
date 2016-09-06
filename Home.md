@@ -27,6 +27,8 @@ Furthermore, the training and validation scenarios  are in fact the batch layer 
 
 The last component is **the anomaly detection engine**. It is responsible for detecting anomalies. It is important to note the it is able to detect anomalies however it is unable to communicate them to the serving layer (i.e. DMon). It uses the **dmon-connector component** to accomplish this. The anomaly detection engine is also able to handle unsupervised learning methods. 
 
+The anomaly detection engine will also contain/control the [Regression Based Anomaly Detection](https://github.com/dice-project/DICE-Anomaly-Detection-Regression-Based-Tool/wiki) technique developed by Imperial. It is one of the selectable anomaly detection method. 
+
 ## Acknowledgement
 
 This project has received funding from the European Union’s
