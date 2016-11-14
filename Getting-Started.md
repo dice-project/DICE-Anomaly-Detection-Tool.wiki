@@ -125,13 +125,33 @@ The _Connector_ section sets the parameters for use in connecting and querying [
 The _Mode_ section defines the mode in which ADP will run. The options are as follows:
 * _Training_ -> If set to True the selected method will be trained using metrics collected from DMON
 * _Validate_ -> If set to True the trained methods are compared and validated
-* _Detect_ -> I f set to True the trained model is used to decide if a given data instance is an anomaly or not.
+* _Detect_ -> If set to True the trained model is used to decide if a given data instance is an anomaly or not.
 
 The _Filter_ section is used to filter the collected data. The options are as follows:
 * _Columns_ -> Defines the columns to be used during training and/or detecting. Columns are delimited by ";"
 * _Rows_ -> Defines the minimum (using _ld_) and maximum (using _gd_) of the metrics. The timeformat used is utc.
 * _DColumns_ -> Defines the columns to be removed before from the dataset.
 
+
+The _Detect_ section is used for selecting the anomaly detection methods for both training and detecting as follows:
+
+* _Method_ -> sets the desired anomaly detection method to be used (available 'skm', 'em', 'dbscan')
+* _Type_ -> type of anomaly detection
+* _Export_ -> name of the exported predictive/clustering model
+* _Load_ -> name of the predictive/clustering model to be loaded
+
+**NOTE:** Currently we support only clustering methods: Simple KMeans, Expectation Maximization and DBScan. If _Export_ and _Load_ is set to the same value then one a model is trained it will be automatically loaded and used to detect anomalies.
+
 The _MethodSettings_ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
+
+The _Point_ section is used to set threshold values for memory, load and network metrics to be used during point anomaly detection. This type of anomaly detection is run even if _Train_ and _Detect_ is set to False.
+
+The _Misc_ section is used to set miscellaneous settings which are as follows:
+* _head_ -> sets heap space max value 
+* _checkpoint_ -> If set to false, all metrics will be saved as csv files into the _data_ directory otherwise all data will be kept in memory. It is important to note the if the data is kept in memory processing will be much faster.
+* _delay_ -> sets the query delay for point anomalies
+* _interval_ -> sets the query interval for complex anomalies
+* _interval_-> if set to True the _anomalies_ index will be reset and all previously detected anomalies will be deleted.
+resetindex:false
 
 **NOTE**: This tool is still a work in progress. All commands and their behaviours are subject to changes. Please consult the repository [changelog](https://github.com/dice-project/DICE-Anomaly-Detection-Tool/wiki/Changelog) to see any significant changes.
