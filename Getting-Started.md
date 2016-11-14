@@ -110,15 +110,27 @@ The _Connector_ section sets the parameters for use in connecting and querying [
 * _From_ -> sets the first timestamp for query (*NOTE*: Can use time arithmetic of the form "now-2h")
 * _To_ -> sets the second timestamp for query
 * _Query_ -> defines what metrics context to query from DMON
-  ** each metric context is divided into subfields as follows:
-* ** yarn-> cluster, nn, nm, dfs, dn, mr
-* ** system -> memory, load, network
-* ** spark -> not for this version (v0.1.0)
-* ** storm -> not for this version (v0.1.0)
-**NOTE**: Each large context is delimited by ";" while each subfield is divided by ", ".
+ * each metric context is divided into subfields as follows:
+   * yarn-> cluster, nn, nm, dfs, dn, mr
+    * system -> memory, load, network
+    * spark -> not for this version (v0.1.0)
+    * storm -> not for this version (v0.1.0)
+
 * _Nodes_ -> list of desired nodes, if nothing specified than uses all available nodes
 * _QSize_ -> sets the query size (number of instances), if set to 0 then no limit is set
-* _QInterval) -> sets aggregation interval 
+* _QInterval -> sets aggregation interval 
+
+**NOTE**: Each large context is delimited by ";" while each subfield is divided by ",". Also _QInterval_ must be set to the largest value if query contains both system and platform specific metrics. If the values are two far apart it may cause issues while merging the metrics!
+
+The _Mode_ section defines the mode in which ADP will run. The options are as follows:
+* _Training_ -> If set to True the selected method will be trained using metrics collected from DMON
+* _Validate_ -> If set to True the trained methods are compared and validated
+* _Detect_ -> I f set to True the trained model is used to decide if a given data instance is an anomaly or not.
+
+The _Filter_ section is used to filter the collected data. The options are as follows:
+* _Columns_ -> Defines the columns to be used during training and/or detecting. Columns are delimited by ";"
+* _Rows_ -> Defines the minimum (using _ld_) and maximum (using _gd_) of the metrics. The timeformat used is utc.
+* _DColumns_ -> Defines the columns to be removed before from the dataset.
 
 The _MethodSettings_ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
 
