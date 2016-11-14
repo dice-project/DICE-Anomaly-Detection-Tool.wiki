@@ -59,23 +59,66 @@ The configuration file allows the definition of all of the arguments already lis
 ```
 [Connector]
 ESEndpoint:85.120.206.27
-IndexName:anomalies
-Timeout:30
-Query:<es_query>
+ESPort:9200
+DMonPort:5001
+From:1479105362284
+To:1479119769978
+Query:yarn:cluster, nn, nm, dfs, dn, mr;system
+Nodes:
+QSize:0
+QInterval:10s
 
-Method:<method_name>
-Training:True
-Validate:True
-Detect: <model_name>
-Export: <model_name>
+[Mode]
+Training:true
+Validate:False
+Detect:false
+
+[Filter]
+#Columns:colname;colname2;colname3
+#Rows:ld:145607979;gd:145607979
+#DColumns:colname;colname2;colname3
+
+
+[Detect]
+Method:skm
+Type:clustering
+Export:test1
+Load:test1
 
 [MethodSettings]
+n:10
+s:10
 
-set1:none
-set2:none
-set3:none
-........
+
+[Point]
+Memory: cached:gd:231313;buffered:ld:312123;used:ld:12313;free:gd:23123
+Load: shortterm:gd:2.0;midterm:ld:0.1;longterm:gd:1.0
+Network: tx:gd:34344;rx:ld:323434
+
+[Misc]
+heap:512m
+checkpoint:false
+delay:2m
+interval:15m
+resetindex:false
 ```
+
+The _Connector_ section sets the parameters for use in connecting and querying [DMON]():
+* _ESEndpoint_ -> sets the current endpoint for DMON, it can be also in the form of a list if more than one elasticsearch instance is used by DMON
+* _ESPort_ -> sets the port for the elasticsearch instances (*NOTE*: Only used for development and testing)
+* _DMonPort_ -> sets the port for DMON
+* _From_ -> sets the first timestamp for query (*NOTE*: Can use time arithmetic of the form "now-2h")
+* _To_ -> sets the second timestamp for query
+* _Query_ -> defines what metrics context to query from DMON
+  ** each metric context is divided into subfields as follows:
+* ** yarn-> cluster, nn, nm, dfs, dn, mr
+* ** system -> memory, load, network
+* ** spark -> not for this version (v0.1.0)
+* ** storm -> not for this version (v0.1.0)
+**NOTE**: Each large context is delimited by ";" while each subfield is divided by ", ".
+* _Nodes_ -> list of desired nodes, if nothing specified than uses all available nodes
+* _QSize_ -> sets the query size (number of instances), if set to 0 then no limit is set
+* _QInterval) -> sets aggregation interval 
 
 The _MethodSettings_ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
 
