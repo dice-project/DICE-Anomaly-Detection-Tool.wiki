@@ -56,7 +56,7 @@ $ python dmonadp.py -a <query> -d <model_name>
 
 The configuration file allows the definition of all of the arguments already listed. Here is an example:
 
-```
+```ini
 [Connector]
 ESEndpoint:85.120.206.27
 ESPort:9200
@@ -74,9 +74,9 @@ Validate:False
 Detect:false
 
 [Filter]
-#Columns:colname;colname2;colname3
-#Rows:ld:145607979;gd:145607979
-#DColumns:colname;colname2;colname3
+Columns:colname;colname2;colname3
+Rows:ld:145607979;gd:145607979
+DColumns:colname;colname2;colname3
 
 
 [Detect]
@@ -103,55 +103,55 @@ interval:15m
 resetindex:false
 ```
 
-The _Connector_ section sets the parameters for use in connecting and querying [DMON]():
-* _ESEndpoint_ -> sets the current endpoint for DMON, it can be also in the form of a list if more than one elasticsearch instance is used by DMON
-* _ESPort_ -> sets the port for the elasticsearch instances (*NOTE*: Only used for development and testing)
-* _DMonPort_ -> sets the port for DMON
-* _From_ -> sets the first timestamp for query (*NOTE*: Can use time arithmetic of the form "now-2h")
-* _To_ -> sets the second timestamp for query
-* _Query_ -> defines what metrics context to query from DMON
+The __Connector__ section sets the parameters for use in connecting and querying [DMON]():
+* `ESEndpoint` -> sets the current endpoint for DMON, it can be also in the form of a list if more than one elasticsearch instance is used by DMON
+* `ESPort` -> sets the port for the elasticsearch instances (*NOTE*: Only used for development and testing)
+* `DMonPort` -> sets the port for DMON
+* `From` -> sets the first timestamp for query (*NOTE*: Can use time arithmetic of the form "now-2h")
+* `To` -> sets the second timestamp for query
+* `Query` -> defines what metrics context to query from DMON
  * each metric context is divided into subfields as follows:
    * yarn-> cluster, nn, nm, dfs, dn, mr
     * system -> memory, load, network
     * spark -> not for this version (v0.1.0)
     * storm -> not for this version (v0.1.0)
 
-* _Nodes_ -> list of desired nodes, if nothing specified than uses all available nodes
-* _QSize_ -> sets the query size (number of instances), if set to 0 then no limit is set
-* _QInterval -> sets aggregation interval 
+* `Nodes` -> list of desired nodes, if nothing specified than uses all available nodes
+* `QSize` -> sets the query size (number of instances), if set to 0 then no limit is set
+* `QInterval` -> sets aggregation interval 
 
 **NOTE**: Each large context is delimited by ";" while each subfield is divided by ",". Also _QInterval_ must be set to the largest value if query contains both system and platform specific metrics. If the values are two far apart it may cause issues while merging the metrics!
 
-The _Mode_ section defines the mode in which ADP will run. The options are as follows:
-* _Training_ -> If set to True the selected method will be trained using metrics collected from DMON
-* _Validate_ -> If set to True the trained methods are compared and validated
-* _Detect_ -> If set to True the trained model is used to decide if a given data instance is an anomaly or not.
+The __Mode__ section defines the mode in which ADP will run. The options are as follows:
+* `Training` -> If set to True the selected method will be trained using metrics collected from DMON
+* `Validate` -> If set to True the trained methods are compared and validated
+* `Detect` -> If set to True the trained model is used to decide if a given data instance is an anomaly or not.
 
-The _Filter_ section is used to filter the collected data. The options are as follows:
-* _Columns_ -> Defines the columns to be used during training and/or detecting. Columns are delimited by ";"
-* _Rows_ -> Defines the minimum (using _ld_) and maximum (using _gd_) of the metrics. The timeformat used is utc.
-* _DColumns_ -> Defines the columns to be removed before from the dataset.
+The __Filter__ section is used to filter the collected data. The options are as follows:
+* `Columns` -> Defines the columns to be used during training and/or detecting. Columns are delimited by ";"
+* `Rows` -> Defines the minimum (using _ld_) and maximum (using _gd_) of the metrics. The timeformat used is utc.
+* `DColumns` -> Defines the columns to be removed before from the dataset.
 
 
-The _Detect_ section is used for selecting the anomaly detection methods for both training and detecting as follows:
+The __Detect__ section is used for selecting the anomaly detection methods for both training and detecting as follows:
 
-* _Method_ -> sets the desired anomaly detection method to be used (available 'skm', 'em', 'dbscan')
-* _Type_ -> type of anomaly detection
-* _Export_ -> name of the exported predictive/clustering model
-* _Load_ -> name of the predictive/clustering model to be loaded
+* `Method` -> sets the desired anomaly detection method to be used (available 'skm', 'em', 'dbscan')
+* `Type` -> type of anomaly detection
+* `Export` -> name of the exported predictive/clustering model
+* `Load` -> name of the predictive/clustering model to be loaded
 
-**NOTE:** Currently we support only clustering methods: Simple KMeans, Expectation Maximization and DBScan. If _Export_ and _Load_ is set to the same value then one a model is trained it will be automatically loaded and used to detect anomalies.
+**NOTE:** Currently we support only clustering methods: Simple KMeans, Expectation Maximization and DBScan. If `Export` and `Load` is set to the same value then one a model is trained it will be automatically loaded and used to detect anomalies.
 
-The _MethodSettings_ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
+The __MethodSettings__ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
 
-The _Point_ section is used to set threshold values for memory, load and network metrics to be used during point anomaly detection. This type of anomaly detection is run even if _Train_ and _Detect_ is set to False.
+The __Point__ section is used to set threshold values for memory, load and network metrics to be used during point anomaly detection. This type of anomaly detection is run even if `Train` and `Detect` is set to False.
 
-The _Misc_ section is used to set miscellaneous settings which are as follows:
-* _head_ -> sets heap space max value 
-* _checkpoint_ -> If set to false, all metrics will be saved as csv files into the _data_ directory otherwise all data will be kept in memory. It is important to note the if the data is kept in memory processing will be much faster.
-* _delay_ -> sets the query delay for point anomalies
-* _interval_ -> sets the query interval for complex anomalies
-* _interval_-> if set to True the _anomalies_ index will be reset and all previously detected anomalies will be deleted.
+The __Misc__ section is used to set miscellaneous settings which are as follows:
+* `head` -> sets heap space max value 
+* `checkpoint` -> If set to false, all metrics will be saved as csv files into the _data_ directory otherwise all data will be kept in memory. It is important to note the if the data is kept in memory processing will be much faster.
+* `delay` -> sets the query delay for point anomalies
+* `interval` -> sets the query interval for complex anomalies
+* `interval`-> if set to True the `anomalies` index will be reset and all previously detected anomalies will be deleted.
 resetindex:false
 
 **NOTE**: This tool is still a work in progress. All commands and their behaviours are subject to changes. Please consult the repository [changelog](https://github.com/dice-project/DICE-Anomaly-Detection-Tool/wiki/Changelog) to see any significant changes.
