@@ -11,19 +11,19 @@ There are currently two ways of configuring ADT. First we have the command line 
 ```bash
 $ python dmonadp.py -h
 ```
-**h** -> This argument will list a short help message detailing some basic usage of for ADT
+* **h** -> This argument will list a short help message detailing some basic usage of for ADT
 
 ```bash
 $ python dmonadp.py -f <file_location>
 ```
 
-**f** -> This argument will ensure that the selected configuration file is loaded.
+* **f** -> This argument will ensure that the selected configuration file is loaded.
 
 ```bash
 $ python dmonadp.py -e <es_endpoint>
 ```
 
-**e** -> This argument allows the setting for the elasticsearch endpoint. 
+* **e** -> This argument allows the setting for the elasticsearch endpoint. 
 
 **NOTE:** It is important to note that in future versions ADT will be integrated with DMon and will be able to query the
 DMon query endpoint not just the elasticsearch one.
@@ -32,16 +32,16 @@ DMon query endpoint not just the elasticsearch one.
 ```bash
 $ python dmonadp.py -a <es_query> -t -m <method_name> -v <folds> -x <model_name>
 ```
-**a** -> This represents the query that is to be issued to elasticsearch. The resulting data will be used for training. 
+* **a** -> This represents the query that is to be issued to elasticsearch. The resulting data will be used for training. 
          The query is a standard elasticsearch [query](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html) containing also the desired timeframe for the data.
 
-**t** -> This instructs ADT to initiate the training of the  predictive model. 
+* **t** -> This instructs ADT to initiate the training of the  predictive model. 
 
-**m** -> This represents the name of the method used to create the predictive model.
+* **m** -> This represents the name of the method used to create the predictive model.
 
-**v** -> This instructs ADT to run cross validation on the selected model for a set of defined _folds_.  
+* **v** -> This instructs ADT to run cross validation on the selected model for a set of defined _folds_.  
 
-**x** -> This allows the exporting of the predictive model in PMML format.
+* **x** -> This allows the exporting of the predictive model in PMML format.
 
 **NOTE:** The last two arguments, **v** and **x**, are optional. 
 
@@ -49,7 +49,7 @@ $ python dmonadp.py -a <es_query> -t -m <method_name> -v <folds> -x <model_name>
 $ python dmonadp.py -a <query> -d <model_name>
 ```
 
-**d** -> This enables the detection of anomalies using a specified pre-trained predictive model (identified by its name). 
+* **d** -> This enables the detection of anomalies using a specified pre-trained predictive model (identified by its name). 
      
 
 #Configuration File
@@ -102,6 +102,7 @@ delay:2m
 interval:15m
 resetindex:false
 ```
+## Connector
 
 The __Connector__ section sets the parameters for use in connecting and querying [DMON]():
 * `ESEndpoint` -> sets the current endpoint for DMON, it can be also in the form of a list if more than one elasticsearch instance is used by DMON
@@ -122,6 +123,8 @@ The __Connector__ section sets the parameters for use in connecting and querying
 
 **NOTE**: Each large context is delimited by ";" while each subfield is divided by ",". Also _QInterval_ must be set to the largest value if query contains both system and platform specific metrics. If the values are two far apart it may cause issues while merging the metrics!
 
+##Mode
+
 The __Mode__ section defines the mode in which ADP will run. The options are as follows:
 * `Training` -> If set to True the selected method will be trained using metrics collected from DMON
 * `Validate` -> If set to True the trained methods are compared and validated
@@ -132,6 +135,7 @@ The __Filter__ section is used to filter the collected data. The options are as 
 * `Rows` -> Defines the minimum (using _ld_) and maximum (using _gd_) of the metrics. The timeformat used is utc.
 * `DColumns` -> Defines the columns to be removed before from the dataset.
 
+## Detect
 
 The __Detect__ section is used for selecting the anomaly detection methods for both training and detecting as follows:
 
@@ -142,10 +146,12 @@ The __Detect__ section is used for selecting the anomaly detection methods for b
 
 **NOTE:** Currently we support only clustering methods: Simple KMeans, Expectation Maximization and DBScan. If `Export` and `Load` is set to the same value then one a model is trained it will be automatically loaded and used to detect anomalies.
 
-The __MethodSettings__ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
+## Point
 
 The __Point__ section is used to set threshold values for memory, load and network metrics to be used during point anomaly detection. This type of anomaly detection is run even if `Train` and `Detect` is set to False.
 
+
+##Misc
 The __Misc__ section is used to set miscellaneous settings which are as follows:
 * `head` -> sets heap space max value 
 * `checkpoint` -> If set to false, all metrics will be saved as csv files into the _data_ directory otherwise all data will be kept in memory. It is important to note the if the data is kept in memory processing will be much faster.
@@ -153,5 +159,10 @@ The __Misc__ section is used to set miscellaneous settings which are as follows:
 * `interval` -> sets the query interval for complex anomalies
 * `interval`-> if set to True the `anomalies` index will be reset and all previously detected anomalies will be deleted.
 resetindex:false
+
+# Method settings
+
+The __MethodSettings__ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
+
 
 **NOTE**: This tool is still a work in progress. All commands and their behaviours are subject to changes. Please consult the repository [changelog](https://github.com/dice-project/DICE-Anomaly-Detection-Tool/wiki/Changelog) to see any significant changes.
