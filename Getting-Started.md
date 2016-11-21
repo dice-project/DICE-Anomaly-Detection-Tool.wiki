@@ -167,13 +167,14 @@ The __MethodSettings__ section of the configuration files allows the setting of 
 ##DBSCAN
 `DBSCAN` is a density based data clustering algorithm that marks outliers based on the density of the region they are located in. For this algorithm we support two versions with the following method settings:
 
-### DBSCAN Weka [[1]](http://weka.sourceforge.net/doc.packages/optics_dbScan/weka/clusterers/DBScan.html)
+### DBSCAN Weka 
 * `E` -> epsilon which denotes the maximum distance between two samples for them to be considered as in the same neighborhood (default _0.9_)
 * `M` ->  the number of samples (or total weight) in a neighborhood for a point to be considered as a core point. This includes the point itself (default _6_)
 * `D` -> distance measure (default _weka.clusterers.forOPTICSAndDBScan.DataObjects.EuclideanDataObject_)
 * `I` -> index (default _weka.clusterers.forOPTICSAndDBScan.Databases.SequentialDatabase_)
+[[DBSCAN WEKA]](http://weka.sourceforge.net/doc.packages/optics_dbScan/weka/clusterers/DBScan.html)
 
-### DBSCAN scikit-learn [[2]](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html)
+### DBSCAN scikit-learn 
 * `eps` -> epsilon which denotes the maximum distance between two samples for them to be considered as in the same neighborhood (default _0.5_)
 * `min_samples` -> The number of samples (or total weight) in a neighborhood for a point to be considered as a core point. This includes the point itself (default _5_)
 * `metric` -> metric used when calculating distance between instances in a feature array (default _euclidean_)
@@ -181,6 +182,7 @@ The __MethodSettings__ section of the configuration files allows the setting of 
 * `leaf_size` -> leaf size passed to BallTree or cKDTree,  this can affect the speed of the construction and query, as well as the memory required to store the tree (default _30_)
 * `p` -> the power of the Minkowski metric used to calculate distance between points (default _None_)
 * `n_jobs` -> the number of parallel jobs to run (default _-1_, all cores)
+[[DBSCAN SCILEANT]](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html)
 
 ## IsolationForest [[3]](http://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html)
 
