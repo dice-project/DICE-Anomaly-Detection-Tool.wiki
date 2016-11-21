@@ -182,9 +182,9 @@ The __MethodSettings__ section of the configuration files allows the setting of 
 * `leaf_size` -> leaf size passed to BallTree or cKDTree,  this can affect the speed of the construction and query, as well as the memory required to store the tree (default _30_)
 * `p` -> the power of the Minkowski metric used to calculate distance between points (default _None_)
 * `n_jobs` -> the number of parallel jobs to run (default _-1_, all cores)
-[[DBSCAN SCILEANT]](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html)
+[DBSCAN SCILEANT](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html)
 
-## IsolationForest [[3]](http://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html)
+## IsolationForest [Link](http://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html)
 
 The IsolationForest 'isolates' observations by randomly selecting a feature and then randomly selecting a split value between the maximum and minimum values of the selected feature.
 Since recursive partitioning can be represented by a tree structure, the number of splittings required to isolate a sample is equivalent to the path length from the root node to the terminating node.
