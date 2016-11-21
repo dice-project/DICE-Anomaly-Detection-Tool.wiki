@@ -164,5 +164,21 @@ resetindex:false
 
 The __MethodSettings__ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
 
+`DBSCAN` is a density based data clustering algorithm that marks outliers based on the density of the region they are located in. For this algorithm we support two versions with the following method settings:
 
-**NOTE**: This tool is still a work in progress. All commands and their behaviours are subject to changes. Please consult the repository [changelog](https://github.com/dice-project/DICE-Anomaly-Detection-Tool/wiki/Changelog) to see any significant changes.
+##DBSCAN Weka
+* `E` -> epsilon which denotes the maximum distance between two samples for them to be considered as in the same neighborhood (default _0.9_)
+* `M` ->  the number of samples (or total weight) in a neighborhood for a point to be considered as a core point. This includes the point itself (default _6_)
+* `D` -> distance measure (default _weka.clusterers.forOPTICSAndDBScan.DataObjects.EuclideanDataObject_)
+* `I` -> index (default _weka.clusterers.forOPTICSAndDBScan.Databases.SequentialDatabase_)
+
+##DBSCAN scikit-learn
+* `eps` -> epsilon which denotes the maximum distance between two samples for them to be considered as in the same neighborhood (default _0.5_)
+* `min_samples` -> The number of samples (or total weight) in a neighborhood for a point to be considered as a core point. This includes the point itself (default _5_)
+
+
+
+
+# NOTE
+
+This tool is still a work in progress. All commands and their behaviours are subject to changes. Please consult the repository [changelog](https://github.com/dice-project/DICE-Anomaly-Detection-Tool/wiki/Changelog) to see any significant changes.
