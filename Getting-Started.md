@@ -164,15 +164,16 @@ resetindex:false
 
 The __MethodSettings__ section of the configuration files allows the setting of different parameters of the chosen training method. These parameters can't be set using the command line arguments.
 
+##DBSCAN
 `DBSCAN` is a density based data clustering algorithm that marks outliers based on the density of the region they are located in. For this algorithm we support two versions with the following method settings:
 
-##DBSCAN Weka
+### DBSCAN Weka [[1]](http://weka.sourceforge.net/doc.packages/optics_dbScan/weka/clusterers/DBScan.html)
 * `E` -> epsilon which denotes the maximum distance between two samples for them to be considered as in the same neighborhood (default _0.9_)
 * `M` ->  the number of samples (or total weight) in a neighborhood for a point to be considered as a core point. This includes the point itself (default _6_)
 * `D` -> distance measure (default _weka.clusterers.forOPTICSAndDBScan.DataObjects.EuclideanDataObject_)
 * `I` -> index (default _weka.clusterers.forOPTICSAndDBScan.Databases.SequentialDatabase_)
 
-##DBSCAN scikit-learn
+### DBSCAN scikit-learn [[2]](http://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html)
 * `eps` -> epsilon which denotes the maximum distance between two samples for them to be considered as in the same neighborhood (default _0.5_)
 * `min_samples` -> The number of samples (or total weight) in a neighborhood for a point to be considered as a core point. This includes the point itself (default _5_)
 * `metric` -> metric used when calculating distance between instances in a feature array (default _euclidean_)
@@ -181,7 +182,12 @@ The __MethodSettings__ section of the configuration files allows the setting of 
 * `p` -> the power of the Minkowski metric used to calculate distance between points (default _None_)
 * `n_jobs` -> the number of parallel jobs to run (default _-1_, all cores)
 
+## IsolationForest [[3]](http://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html)
 
+The IsolationForest 'isolates' observations by randomly selecting a feature and then randomly selecting a split value between the maximum and minimum values of the selected feature.
+Since recursive partitioning can be represented by a tree structure, the number of splittings required to isolate a sample is equivalent to the path length from the root node to the terminating node.
+This path length, averaged over a forest of such random trees, is a measure of normality and our decision function.
+Random partitioning produces noticeably shorter paths for anomalies. Hence, when a forest of random trees collectively produce shorter path lengths for particular samples, they are highly likely to be anomalies.
 
 
 # NOTE
