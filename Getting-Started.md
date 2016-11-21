@@ -175,6 +175,11 @@ The __MethodSettings__ section of the configuration files allows the setting of 
 ##DBSCAN scikit-learn
 * `eps` -> epsilon which denotes the maximum distance between two samples for them to be considered as in the same neighborhood (default _0.5_)
 * `min_samples` -> The number of samples (or total weight) in a neighborhood for a point to be considered as a core point. This includes the point itself (default _5_)
+* `metric` -> metric used when calculating distance between instances in a feature array (default _euclidean_)
+* `algorithm` -> the algorithm used by the nearest-neighbour module to compute pointwise distance and find nearest neighbour (default _auto_)
+* `leaf_size` -> leaf size passed to BallTree or cKDTree,  this can affect the speed of the construction and query, as well as the memory required to store the tree (default _30_)
+* `p` -> the power of the Minkowski metric used to calculate distance between points (default _None_)
+* `n_jobs` -> the number of parallel jobs to run (default _-1_, all cores)
 
 
 
