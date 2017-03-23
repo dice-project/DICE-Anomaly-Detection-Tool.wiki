@@ -2,6 +2,8 @@
 * [git](https://git-scm.com/) 2.9.3 or above
 * [Freetype](https://www.freetype.org/)
    * ```sudo apt-get install libfreetype6-dev libxft-dev```
+* Security
+   * ```pip install pyopenssl ndg-httpsclient pyasn1```
 * Python 2.7.x
    * Including [pip](https://pypi.python.org/pypi/pip)
    * Including [virtualenv](https://virtualenv.pypa.io/en/stable/)
