@@ -6,7 +6,7 @@ python dmonadp.py <args>
 
 There are currently two ways of configuring ADT. First we have the command line arguments and second we have the configuration file. 
 
-#Command Line arguments
+# Command Line arguments
 
 ```bash
 $ python dmonadp.py -h
