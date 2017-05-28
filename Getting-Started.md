@@ -52,7 +52,7 @@ $ python dmonadp.py -a <query> -d <model_name>
 * **d** -> This enables the detection of anomalies using a specified pre-trained predictive model (identified by its name). 
      
 
-#Configuration File
+# Configuration File
 
 The configuration file allows the definition of all of the arguments already listed. Here is an example:
 
