@@ -123,7 +123,7 @@ The __Connector__ section sets the parameters for use in connecting and querying
 
 **NOTE**: Each large context is delimited by ";" while each subfield is divided by ",". Also _QInterval_ must be set to the largest value if query contains both system and platform specific metrics. If the values are two far apart it may cause issues while merging the metrics!
 
-##Mode
+## Mode
 
 The __Mode__ section defines the mode in which ADP will run. The options are as follows:
 * `Training` -> If set to True the selected method will be trained using metrics collected from DMON
