@@ -114,9 +114,8 @@ The __Connector__ section sets the parameters for use in connecting and querying
  * each metric context is divided into subfields as follows:
    * yarn-> cluster, nn, nm, dfs, dn, mr
     * system -> memory, load, network
-    * spark -> not for this version (v0.1.0)
-    * storm -> not for this version (v0.1.0)
-
+    * spark -> spark metrics
+    * storm -> storm metrics
 * `Nodes` -> list of desired nodes, if nothing specified than uses all available nodes
 * `QSize` -> sets the query size (number of instances), if set to 0 then no limit is set
 * `QInterval` -> sets aggregation interval 
